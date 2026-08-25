@@ -943,3 +943,55 @@ VLC / FFplay
 并能够使用 C/C++ 在 Linux 上完成其中关键模块的开发、调试和问题定位。
 
 这就是本学习项目的最终目标。
+
+---
+
+# 20. 学习进度记录（会话间同步用）
+
+> 此节由 opencode 会话持续更新，用于跨机器/跨会话接续上下文。
+
+## 20.1 学习者背景
+
+- 有 MCU（STM32/51）开发基础，熟悉寄存器、中断、裸机主循环
+- C 语言基础可用，不需要从 C 语法教起
+- 教学偏好：不刷 API，用最少案例直击多线程/Socket/V4L2，每个案例面向最终 IPC 项目
+- 每个实验后要求学习者回答一个思考题（如"去掉 mutex 会怎样"）
+
+## 20.2 开发环境
+
+- Windows 主机：16GB 内存，8核16线程
+- VMware 虚拟机：Ubuntu 22.04，4核 / 6~8GB + 8GB swap（swapfile 已配置）
+- 虚拟机网络：NAT 模式，网卡 ens36；已修复 NetworkManager managed=false 问题（改为 true）
+- SSH：虚拟机装好 openssh-server，Windows 可 ssh ji@<IP> 登录（IP 是 DHCP 动态的，连接前先 ip addr 查看）
+- 虚拟机内已安装 opencode、VS Code Remote-SSH 可用
+- Git 仓库：GitHub jwp11/embedded-linux-learning，本地路径 F:\嵌入式linux开发，已配置 core.autocrlf=input
+
+## 20.3 硬件计划
+
+- 已有：i.MX6ULL 开发板（练 Linux 基本功用，无 ISP/硬编码）
+- 计划购买：立创泰山派 RK3566（4G+0G 或 2G+16G）+ OV5695 MIPI 摄像头，或 Luckfox Pico Max (RV1106) + SC3336/MIS5001
+- 项目方向：V4L2 -> YUV -> H.264 硬编 -> RTP/RTSP 推流，PC 用 VLC 播放
+- RTSP 推流在局域网内测试即可，不需要云服务器
+
+## 20.4 已完成
+
+- [x] 实验1 文件 IO：mycp.c 文件复制程序（open/read/write/close），跑通
+- [x] 概念：fd 与文件位置指针、"一切皆文件"、read 返回 0 = EOF
+- [x] 概念：MCU 直接操作寄存器 vs Linux 通过内核驱动 + /dev 设备文件操作硬件
+
+## 20.5 进行中
+
+- [ ] 案例1 多线程队列 queue_demo.c（pthread + mutex + cond 生产者消费者，模拟采集->编码管线），代码已给出，待编译运行
+- [ ] 案例2 TCP echo（server + client），代码已给出，待编译运行
+
+## 20.6 下一步
+
+1. 编译运行案例1、案例2（目录约定：虚拟机 ~/lab/01_fileio、~/lab/02_thread、~/lab/03_socket）
+2. 之后进入 V4L2 采集程序（先用虚拟机 USB 摄像头/UVC 测试）
+3. 再往后按第 18 节顺序推进
+
+## 20.7 协作约定
+
+- 学习者自己动手写代码/执行命令，Agent 只讲解和指导
+- 出 bug 时贴报错+代码给 Agent 分析
+- 重要代码提交到 git 仓库，作为跨机器同步和简历素材
